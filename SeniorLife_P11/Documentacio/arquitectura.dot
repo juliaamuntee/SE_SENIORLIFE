@@ -1,0 +1,21 @@
+digraph SeniorLife {
+ graph [rankdir=TB,bgcolor=white,pad=0.25,nodesep=0.45,ranksep=0.55,fontname="DejaVu Sans",labelloc=t,label="SeniorLife · Arquitectura del CU10",fontsize=21];
+ node [shape=box,style="rounded,filled",color="#176565",fillcolor="#f0f7f6",fontname="DejaVu Sans",fontsize=13,margin="0.22,0.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#52676c",arrowsize=.7];
+ usuari [label="Familiar\nNavegador web",fillcolor="#d9ece9"];
+ vista [label="Vista · HTML / CSS / JS\nPlantilles Jinja i gràfics SVG"];
+ controlador [label="Controlador · app/__init__.py\nFlask · sessió i rutes HTTP",fillcolor="#d9ece9"];
+ factory [label="Application Factory\ncreate_app(db)",fillcolor="#ffffff"];
+ subgraph cluster_model {label="MODEL";color="#c5d5d5";style="rounded";fontname="DejaVu Sans";fontsize=12;
+ servei [label="ServeiSalut · service.py\nContractes, permisos i càlculs"];
+ repo [label="Repositori · repository.py\nConsultes SQL parametritzades"];
+ db [shape=cylinder,label="SQLite\nseniorlife_v3.db",fillcolor="#d9ece9"];
+ servei -> repo [label="consulta autoritzada"];
+ repo -> db [label="SELECT / inicialització"];
+ }
+ usuari -> controlador [label="petició HTTP"];
+ controlador -> vista [label="render_template"];
+ vista -> usuari [label="HTML + dades",constraint=false];
+ controlador -> servei [label="operació CU10"];
+ factory -> controlador [style=dashed,label="crea/configura"];
+ }

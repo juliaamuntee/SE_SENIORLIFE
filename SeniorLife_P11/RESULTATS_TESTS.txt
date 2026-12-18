@@ -1,0 +1,10 @@
+................ssssssssssssssssssss...ss......s                         [100%]
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_cu10.py:42: could not import 'flask': No module named 'flask'
+SKIPPED [1] tests/test_cu10.py:44: could not import 'flask': No module named 'flask'
+SKIPPED [1] tests/test_cu10.py:47: could not import 'flask': No module named 'flask'
+SKIPPED [1] tests/test_cu10.py:50: could not import 'flask': No module named 'flask'
+SKIPPED [1] tests/test_cu10.py:53: could not import 'flask': No module named 'flask'
+SKIPPED [2] tests/test_navegacio.py:14: could not import 'flask': No module named 'flask'
+SKIPPED [1] tests/test_perfil.py:24: could not import 'flask': No module named 'flask'
+25 passed, 23 skipped in 0.70s

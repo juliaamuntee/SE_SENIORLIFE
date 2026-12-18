@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block c %}
+<a class="back" href="/">‹ Tornar a l'inici</a>
+<p class="eyebrow">EL TEU ESPAI PERSONAL</p><h1>El meu perfil</h1>
+<section class="profile"><span class="avatar large">{{p.nom[0]}}</span><div><h2>{{p.nom}}</h2><p>{{p.edat}} anys · Familiar</p><small>Identitat de demostració</small></div></section>
+{% if desat %}<p class="notice" role="status">✓ Els canvis s'han desat correctament.</p>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{error}}</p>{% endif %}
+<form method="post" action="{{url_for('perfil_propi')}}"><input type="hidden" name="csrf" value="{{token}}">
+<section class="card profile-fields"><h2>Dades personals</h2><label for="nom">Nom i cognoms</label><input id="nom" name="nom" value="{{p.nom}}" required minlength="2" maxlength="80"><label for="edat">Edat</label><input id="edat" name="edat" type="number" min="18" max="120" required value="{{p.edat}}"></section>
+<section class="card profile-fields"><h2>Accessibilitat</h2><label class="toggle"><span><strong>Text gran</strong><small>Augmenta la mida del text</small></span><input type="checkbox" name="text_gran" {% if p.text_gran %}checked{% endif %}></label><label class="toggle"><span><strong>Contrast alt</strong><small>Millora la visibilitat dels elements</small></span><input type="checkbox" name="contrast" {% if p.contrast %}checked{% endif %}></label><label for="idioma">Idioma preferit</label><select id="idioma" name="idioma">{% for k,v in [('ca','Català'),('es','Castellà'),('en','Anglès')] %}<option value="{{k}}" {% if p.idioma==k %}selected{% endif %}>{{v}}</option>{% endfor %}</select><small>La preferència es desa; la traducció de la interfície encara no està implementada.</small></section>
+<section class="card"><h2>Privacitat</h2><p>Només pots editar el teu perfil. Els permisos de consulta i el monitoratge dels familiars no es poden modificar aquí.</p></section>
+<div class="actions"><a class="secondary" href="/">Cancel·lar</a><button type="submit">Desar els canvis</button></div></form>
+{% endblock %}

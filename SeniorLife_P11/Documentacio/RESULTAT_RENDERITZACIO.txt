@@ -1,0 +1,1 @@
+7 renderitzacions Jinja + Chromium (390 px), sense errors JS ni desbordament horitzontal; gràfic SVG verificat. No són proves HTTP Flask.
